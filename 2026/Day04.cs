@@ -13,7 +13,7 @@ public class Day04() : Day(4, 2026)
 
     public override object Part2(List<string> input)
     {
-        return null;
+        return MinimumInstructions(string.Concat(input));
     }
 
     private static int MinimumInstructions(string barcode)
