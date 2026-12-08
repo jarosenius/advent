@@ -28,6 +28,17 @@ public record Coordinate(int X, int Y)
 
 };
 
+public readonly record struct FractionCoordinate(Fraction X, Fraction Y)
+{
+    public static FractionCoordinate operator +(FractionCoordinate left, FractionCoordinate right) =>
+        new(left.X + right.X, left.Y + right.Y);
+
+    public static FractionCoordinate operator -(FractionCoordinate left, FractionCoordinate right) =>
+        new(left.X - right.X, left.Y - right.Y);
+
+    public override string ToString() => $"{X},{Y}";
+}
+
 public static class Direction
 {
     public static readonly Coordinate None = new(0, 0);

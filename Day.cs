@@ -42,8 +42,20 @@ namespace Advent
             ResultPart2 = Part2(example ? [.. ExampleInput] : [.. Input]);
             sw.Stop();
             TimeToExecutePart2 = sw.Elapsed;
-            HasSolution = ResultPart1 != null && long.TryParse(ResultPart1.ToString(), out var res1) && res1 != 0 || ResultPart2 != null && long.TryParse(ResultPart2.ToString(), out var res2) && res2 != 0;
+            HasSolution = HasResult(ResultPart1) || HasResult(ResultPart2);
             return (ResultPart1, TimeToExecutePart1.TotalMilliseconds, ResultPart2, TimeToExecutePart2.TotalMilliseconds);
+        }
+
+        private static bool HasResult(object result)
+        {
+            if (result == null)
+                return false;
+
+            var value = result.ToString();
+            if (long.TryParse(value, out var numericResult))
+                return numericResult != 0;
+
+            return result is string && !string.IsNullOrWhiteSpace(value);
         }
 
         public void PresentResult()
