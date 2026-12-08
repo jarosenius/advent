@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day04() : Day(4, 2024)
@@ -12,8 +12,8 @@ public class Day04() : Day(4, 2024)
     {
         var map = input.Select(row => row.ToCharArray()).ToArray();
         var toFind = new char[] { 'M', 'A', 'S' };
-        return map.SelectMany((row, y) => row.Select((cell, x) => cell == 'X' 
-            ? Direction.DirectionsWithDiagonals.Count(d => CheckDirection(map.ElementAt, x, y, d, toFind)) 
+        return map.SelectMany((row, y) => row.Select((cell, x) => cell == 'X'
+            ? Direction.DirectionsWithDiagonals.Count(d => CheckDirection(map.ElementAt, x, y, d, toFind))
             : 0)).Sum();
     }
 

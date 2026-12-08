@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day09() : Day(9, 2024)
@@ -27,7 +27,8 @@ public class Day09() : Day(9, 2024)
         if (input[0].Length % 2 == 1)
             input[0] = input[0] + "0";
 
-        input[0].Chunk(2).ForEach(c => {
+        input[0].Chunk(2).ForEach(c =>
+        {
             diskmap.Add(new Block(id++, c[0] - '0'));
             diskmap.Add(new Block(-1, c[1] - '0'));
         });
@@ -49,26 +50,26 @@ public class Day09() : Day(9, 2024)
                 if (last.Id != -1)
                 {
                     var stop = true;
-                    if(current.BlockSize == last.BlockSize)
+                    if (current.BlockSize == last.BlockSize)
                     {
                         current.Id = last.Id;
                         last.Id = -1;
                     }
-                    else if(current.BlockSize > last.BlockSize)
+                    else if (current.BlockSize > last.BlockSize)
                     {
                         current.BlockSize -= last.BlockSize;
                         diskmap.Insert(i, new Block(last.Id, last.BlockSize));
                         last.Id = -1;
                     }
-                    else if(allowFragmented)
+                    else if (allowFragmented)
                     {
                         last.BlockSize -= current.BlockSize;
                         current.Id = last.Id;
                     }
                     else
                         stop = false;
-                    
-                    if(stop)
+
+                    if (stop)
                         break;
                 }
             }
@@ -85,7 +86,7 @@ public class Day09() : Day(9, 2024)
                     .Item1;
     }
 
-    private static long CalculateBlock(long start, Block block) => Enumerable.Range(0, block.BlockSize).Sum(i => (start+i) * block.Id);
+    private static long CalculateBlock(long start, Block block) => Enumerable.Range(0, block.BlockSize).Sum(i => (start + i) * block.Id);
 
     private record Block(int Id, int BlockSize = 1)
     {

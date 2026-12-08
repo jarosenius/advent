@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Advent.Common;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day13() : Day(13, 2024)

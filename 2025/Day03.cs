@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Advent.y2025;
+namespace Advent._2025;
 
 [AoC(2025)]
 public class Day03() : Day(3, 2025)

@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Advent.Common;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day01() : Day(1, 2024)
@@ -25,7 +25,8 @@ public class Day01() : Day(1, 2024)
 
     private static (List<int> Left, List<int> Right) GetLists(List<string> input)
     {
-        var lists = input.Select(r => {
+        var lists = input.Select(r =>
+        {
             var parts = r.Split("   ");
             return (int.Parse(parts[0]), int.Parse(parts[1]));
         });

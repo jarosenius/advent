@@ -4,7 +4,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day20() : Day(20, 2024)
@@ -27,7 +27,7 @@ public class Day20() : Day(20, 2024)
         var cost = 0;
         var pos = start;
         var queue = new PriorityQueue<Coordinate, int>();
-        var costForPosition = new Dictionary<Coordinate, int>(){{start, cost}};
+        var costForPosition = new Dictionary<Coordinate, int>() { { start, cost } };
         var path = new Dictionary<Coordinate, Coordinate>();
         do
         {
@@ -35,12 +35,12 @@ public class Day20() : Day(20, 2024)
                 return (WalkPathBackwards(path, pos), costForPosition[pos]);
             Direction.Directions.ForEach(d =>
             {
-                var next = pos+d;
-                if(!map.TryGetValue(next, out var value) || value == '#')
+                var next = pos + d;
+                if (!map.TryGetValue(next, out var value) || value == '#')
                     return;
 
                 var newCost = costForPosition[pos] + 1;
-                if(newCost < costForPosition.GetValueOrDefault(next, int.MaxValue))
+                if (newCost < costForPosition.GetValueOrDefault(next, int.MaxValue))
                 {
                     path[next] = pos;
                     costForPosition[next] = newCost;
@@ -71,8 +71,8 @@ public class Day20() : Day(20, 2024)
     private static IEnumerable<KeyValuePair<(Coordinate, Coordinate), int>> FindCheatsForPosition(int end, int[] costs, List<Coordinate> path, int maxDistance)
     {
         return from start in costs[0..end]
-                let distance = path[start].Distance(path[end])
-                where distance <= maxDistance
-                select KeyValuePair.Create((path[start], path[end]), end - (start + distance));
+               let distance = path[start].Distance(path[end])
+               where distance <= maxDistance
+               select KeyValuePair.Create((path[start], path[end]), end - (start + distance));
     }
 }

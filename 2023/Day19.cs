@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day19 : Day
@@ -19,7 +19,7 @@ public class Day19 : Day
     public override object Part1(List<string> input)
     {
         var workflows = input.TakeWhile(i => i != string.Empty).Select(Workflow.Create).ToDictionary(w => w.Name, w => w);
-        var parts = input.Skip(workflows.Count+1).Select(Part.Create).ToList();
+        var parts = input.Skip(workflows.Count + 1).Select(Part.Create).ToList();
         var validParts = parts.Where(p => EvaluatePart(p, workflows, WorkflowStart)).Sum(p => p.Sum);
         return validParts;
     }
@@ -33,13 +33,13 @@ public class Day19 : Day
             new Range(1, 4000)
         );
         return GetValidCombinations(workflows, ranges, WorkflowStart);
-    }   
+    }
 
     private static bool EvaluatePart(Part part, Dictionary<string, Workflow> workflows, string workflow)
     {
-        if(workflow == Rejected)
+        if (workflow == Rejected)
             return false;
-        else if(workflow == Accepted)
+        else if (workflow == Accepted)
             return true;
         else
             return EvaluatePart(part, workflows, workflows[workflow].Execute(part));
@@ -48,11 +48,11 @@ public class Day19 : Day
 
     private static ulong GetValidCombinations(Dictionary<string, Workflow> workflows, ImmutableList<Range> ranges, string workflow)
     {
-        if(workflow == Accepted)
+        if (workflow == Accepted)
             return ranges.Aggregate((ulong)1, (total, next) => total * (ulong)next.ValidValues);
-        if(workflow == Rejected)
+        if (workflow == Rejected)
             return 0;
-        if(ranges.Any(r => r.Invalid))
+        if (ranges.Any(r => r.Invalid))
             return 0;
 
         ulong result = 0;
@@ -61,7 +61,7 @@ public class Day19 : Day
         var tempRanges = ranges;
         foreach (var rule in wf.Rules)
         {
-            var rangeIndex = rule.AppliesTo switch 
+            var rangeIndex = rule.AppliesTo switch
             {
                 "a" => 0,
                 "x" => 1,
@@ -69,14 +69,14 @@ public class Day19 : Day
                 "s" => 3,
                 _ => throw new ArgumentException($"'s' have to be one of 'a', 'x', 'm' or 's'. Was: {rule.AppliesTo}")
             };
-            var splitValue = rule.IsLessThanOperator ? rule.Limit : rule.Limit+1;
+            var splitValue = rule.IsLessThanOperator ? rule.Limit : rule.Limit + 1;
             var (lower, higher) = tempRanges[rangeIndex].Split(splitValue);
             var newRange = rule.IsLessThanOperator ? lower : higher;
             result += GetValidCombinations(workflows, tempRanges.SetItem(rangeIndex, newRange), rule.Target);
             tempRanges = tempRanges.SetItem(rangeIndex, rule.IsLessThanOperator ? higher : lower);
         }
 
-        return result + GetValidCombinations(workflows, tempRanges, wf.Default); 
+        return result + GetValidCombinations(workflows, tempRanges, wf.Default);
     }
 
     private record Part(Dictionary<string, int> Values)
@@ -95,7 +95,7 @@ public class Day19 : Day
         {
             foreach (var rule in Rules)
             {
-                if(rule.Apply(part.Values[rule.AppliesTo]))
+                if (rule.Apply(part.Values[rule.AppliesTo]))
                     return rule.Target;
             }
 
@@ -121,8 +121,8 @@ public class Day19 : Day
         public bool Apply(int i) => lt ? i < limit : i > limit;
         public static Rule Create(string input)
         {
-            var targetStart = input.IndexOf(':')+1;
-            var limit = int.Parse(input[2..(targetStart-1)]);
+            var targetStart = input.IndexOf(':') + 1;
+            var limit = int.Parse(input[2..(targetStart - 1)]);
             return new Rule(input[0..1], input[targetStart..], limit, input[1..2] == "<");
         }
     }
@@ -133,7 +133,7 @@ public class Day19 : Day
         public bool Invalid => To < From;
         public (Range Lower, Range Higher) Split(int split)
         {
-            return (new(From, Math.Min(split-1, To)), new(Math.Max(From, split), To));
+            return (new(From, Math.Min(split - 1, To)), new(Math.Max(From, split), To));
         }
     };
 }

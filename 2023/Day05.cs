@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day05 : Day
@@ -22,7 +22,7 @@ public class Day05 : Day
 
     public override object Part2(List<string> input)
     {
-        var (map, seeds) = CreateMapAndSeeds(input, i => i.Chunk(2).Select(v => new Range(v[0], v[0] + v[1]-1)));
+        var (map, seeds) = CreateMapAndSeeds(input, i => i.Chunk(2).Select(v => new Range(v[0], v[0] + v[1] - 1)));
         var ranges = map.Get(seeds);
 
         return ranges.Min(r => r.From);
@@ -38,7 +38,7 @@ public class Day05 : Day
             var ranges = g.Skip(1).Select(r =>
             {
                 var values = r.SplitByAndParse(" ", ulong.Parse);
-                return new MapRange(new Range(values[0], values[0] + values[2]-1), new Range(values[1], values[1]+values[2]-1), values[0]-values[1]);
+                return new MapRange(new Range(values[0], values[0] + values[2] - 1), new Range(values[1], values[1] + values[2] - 1), values[0] - values[1]);
             });
             return new Map(name, ranges.ToList());
         }).ToList();
@@ -48,14 +48,14 @@ public class Day05 : Day
             var nMap = maps[i + 1];
             cMap.SetNextMap(nMap);
         }
-        return(maps.First(m => m.Name == "soil"), seeds);
+        return (maps.First(m => m.Name == "soil"), seeds);
     }
 
     private class Map(string Name, List<MapRange> ranges)
     {
         private Map next;
 
-        public List<MapRange> Ranges {get;} = ranges.OrderBy(r => r.Source.From).ToList();
+        public List<MapRange> Ranges { get; } = ranges.OrderBy(r => r.Source.From).ToList();
 
         public string Name { get; } = Name;
 
@@ -75,17 +75,17 @@ public class Day05 : Day
                 do
                 {
                     var range = Ranges.LastOrDefault(r => r.Source.From <= current.From && current.From <= r.Source.To);
-                    if(range == null)
+                    if (range == null)
                     {
                         range = Ranges.LastOrDefault(r => r.Source.From <= current.To && current.To <= r.Source.To);
-                        if(range == null)
+                        if (range == null)
                         {
                             res.Add(current);
                             done = true;
                         }
                         else
                         {
-                            res.Add(new Range(current.From, range.Source.From-1));
+                            res.Add(new Range(current.From, range.Source.From - 1));
                             current = new Range(range.Source.From, range.Source.To);
                         }
                     }
@@ -101,8 +101,8 @@ public class Day05 : Day
                     }
                 } while (!done);
             }
-            
-            if(next != null)
+
+            if (next != null)
                 return next.Get(res);
 
             return res;

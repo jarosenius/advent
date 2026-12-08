@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day02 : Day
@@ -19,9 +19,10 @@ public class Day02 : Day
     public override object Part2(List<string> input)
     {
         var games = input.Select(CreateGame);
-        return games.Select(g => {
+        return games.Select(g =>
+        {
             var (Red, Green, Blue) = MinCubes(g);
-            return Red*Green*Blue;
+            return Red * Green * Blue;
         }).Sum();
     }
 
@@ -56,7 +57,8 @@ public class Day02 : Day
             {"green", 0},
             {"blue", 0}
             };
-        setData.ForEach(d =>{
+        setData.ForEach(d =>
+        {
             var countAndColor = d.Split(' ');
             var count = int.Parse(countAndColor[0]);
             dict[countAndColor[1]] = count;

@@ -2,7 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y2023;
+namespace Advent._2023;
+
 [AoC(2023)]
 public class Day16 : Day
 {
@@ -28,7 +29,7 @@ public class Day16 : Day
             .Concat(map.Keys.Where(c => c.X == 0).Select(c => new Beam(c, Direction.Right)));
     }
 
-    private static int FloodCells(Dictionary<Coordinate, char> map, Beam beam) 
+    private static int FloodCells(Dictionary<Coordinate, char> map, Beam beam)
     {
         HashSet<Beam> visited = [];
         Queue<Beam> queue = new();
@@ -50,14 +51,14 @@ public class Day16 : Day
         return visited.Select(beam => beam.Position).ToHashSet().Count;
     }
 
-    private static IEnumerable<Coordinate> GetDirections(char c, Coordinate direction) => c switch 
+    private static IEnumerable<Coordinate> GetDirections(char c, Coordinate direction) => c switch
     {
         '|' when Direction.RightLeft.Contains(direction) => Direction.UpDown,
         '-' when Direction.UpDown.Contains(direction) => Direction.RightLeft,
         '\\' => [new Coordinate(direction.Y, direction.X)],
         '/' => [-new Coordinate(direction.Y, direction.X)],
         _ => [direction]
-    };    
+    };
 
     private record Beam(Coordinate Position, Coordinate Direction);
 }

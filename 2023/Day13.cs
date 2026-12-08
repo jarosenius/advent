@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MoreLinq.Extensions;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day13 : Day
@@ -22,10 +22,10 @@ public class Day13 : Day
     {
         for (var reflect = 0; reflect < count - 1; reflect++)
         {
-            var diff = 
+            var diff =
                 Enumerable.Range(0, count)
                 .Where(delta => reflect - delta >= 0 && reflect + delta + 1 < count)
-                .Sum(delta => 
+                .Sum(delta =>
                         input(reflect - delta)
                         .Zip(input(reflect + delta + 1))
                         .Count(d => !d.First.Equals(d.Second)));

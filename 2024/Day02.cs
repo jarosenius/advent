@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day02() : Day(2, 2024)
@@ -26,9 +26,9 @@ public class Day02() : Day(2, 2024)
         private readonly IEnumerable<(int First, int Second)> pairs = Data.Zip(Data.Skip(1));
         public bool IsValid(bool dampen)
         {
-            if(!dampen)
+            if (!dampen)
                 return pairs.All(p => increasing ? 1 <= p.Second - p.First && p.Second - p.First <= 3 : 1 <= p.First - p.Second && p.First - p.Second <= 3);
-            
+
             return Dampen().Any(r => r.IsValid(false));
         }
 
@@ -37,7 +37,7 @@ public class Day02() : Day(2, 2024)
             var reports = new List<Report>();
             for (int i = 0; i <= Data.Length; i++)
             {
-                var data = Data.Take(i-1);
+                var data = Data.Take(i - 1);
                 reports.Add(new Report(data.Concat(Data.Skip(i)).ToArray()));
             }
             return reports;

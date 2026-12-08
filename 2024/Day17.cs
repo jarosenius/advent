@@ -1,8 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day17() : Day(17, 2024)
@@ -71,7 +71,8 @@ public class Day17() : Day(17, 2024)
         return output;
     }
 
-    private static long LiteralToCombo(long operand, long a, long b, long c) => operand switch {
+    private static long LiteralToCombo(long operand, long a, long b, long c) => operand switch
+    {
         0 or 1 or 2 or 3 => operand,
         4 => a,
         5 => b,
@@ -82,21 +83,21 @@ public class Day17() : Day(17, 2024)
     private static List<long> GetPossibleAValues(List<long> program, long a, long b, long c, int depth)
     {
         var possibleA = new List<long>();
-        if (depth >= program.Count) 
+        if (depth >= program.Count)
             return possibleA;
-        a*=8;
-        for(var i = 0; i < 8; i++)
+        a *= 8;
+        for (var i = 0; i < 8; i++)
         {
-            var ai = a+i;
-            var d1 = depth+1;
+            var ai = a + i;
+            var d1 = depth + 1;
             var output = Execute(program, ai, b, c);
             if (program[^d1..].SequenceEqual(output))
             {
-                if (d1 == program.Count) 
+                if (d1 == program.Count)
                     possibleA.Add(ai);
                 possibleA.AddRange(GetPossibleAValues(program, ai, b, c, d1));
             }
         }
         return possibleA;
-    } 
+    }
 }

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Advent.y2022;
+namespace Advent._2022;
 
 [AoC(2022)]
 public class Day09() : Day(9, 2022)

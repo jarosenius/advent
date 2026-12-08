@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MoreLinq;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day12 : Day
@@ -16,7 +16,7 @@ public class Day12 : Day
     public override object Part1(List<string> input) => GetResult(input, 1);
 
     public override object Part2(List<string> input) => GetResult(input, 5);
-    
+
     private static long GetResult(List<string> input, int unfolds)
     {
         var data = input.Select(i => ParseRow(i, unfolds)).ToList();
@@ -27,12 +27,12 @@ public class Day12 : Day
     {
         long result = 0L;
         var key = (springs, string.Join(",", pattern), length);
-        if(cache.TryGetValue(key, out var res))
+        if (cache.TryGetValue(key, out var res))
         {
             return res;
         }
 
-        if(pattern.Length == 0)
+        if (pattern.Length == 0)
             result = springs.All(c => c is '.' or '?') ? 1 : 0;
         else
             result = CalculateSubArrangements(springs, pattern, length, cache);

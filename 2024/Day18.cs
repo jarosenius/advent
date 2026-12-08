@@ -4,7 +4,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day18() : Day(18, 2024)
@@ -22,14 +22,14 @@ public class Day18() : Day(18, 2024)
         var (map, data) = ParseInput(input, wh);
         var initial = UsedExampleData ? 12 : 1024;
         var (umap, path, cost) = Simulate(map, data, initial, wh);
-        for (var i = 1; initial+i < data.Count; i++)
+        for (var i = 1; initial + i < data.Count; i++)
         {
-            var corrupted = data[initial+i-1];
-            if(!path.Contains(corrupted))
+            var corrupted = data[initial + i - 1];
+            if (!path.Contains(corrupted))
                 continue;
 
-            (umap, path, cost) = Simulate(map, data, initial+i, wh);
-            if(cost == -1)
+            (umap, path, cost) = Simulate(map, data, initial + i, wh);
+            if (cost == -1)
             {
                 Console.WriteLine($"{corrupted.X},{corrupted.Y}");
                 return -1;
@@ -41,8 +41,8 @@ public class Day18() : Day(18, 2024)
     private static (ImmutableDictionary<Coordinate, char> Map, List<Coordinate> Data) ParseInput(List<string> input, (int, int) wh)
     {
         var map = (from y in Enumerable.Range(0, wh.Item2 + 1)
-               from x in Enumerable.Range(0, wh.Item1 + 1)
-               select new Coordinate(x, y)).ToImmutableDictionary(c => c, _ => '.');
+                   from x in Enumerable.Range(0, wh.Item1 + 1)
+                   select new Coordinate(x, y)).ToImmutableDictionary(c => c, _ => '.');
         var data = input.Select(r =>
         {
             var parts = r.SplitByAndParseToInt(",");
@@ -65,7 +65,7 @@ public class Day18() : Day(18, 2024)
         var cost = 0;
         var pos = start;
         var queue = new PriorityQueue<Coordinate, int>();
-        var costForPosition = new Dictionary<Coordinate, int>(){{start, 0}};
+        var costForPosition = new Dictionary<Coordinate, int>() { { start, 0 } };
         var path = new Dictionary<Coordinate, Coordinate>();
         do
         {
@@ -75,17 +75,17 @@ public class Day18() : Day(18, 2024)
             }
             Direction.Directions.ForEach(d =>
             {
-                var next = pos+d;
-                if(!map.TryGetValue(next, out var value) || value != '.')
+                var next = pos + d;
+                if (!map.TryGetValue(next, out var value) || value != '.')
                     return;
 
                 var newCost = costForPosition[pos] + 1;
-                if(newCost < costForPosition.GetValueOrDefault(next, int.MaxValue))
+                if (newCost < costForPosition.GetValueOrDefault(next, int.MaxValue))
                 {
                     path[next] = pos;
                     costForPosition[next] = newCost;
                     var distanceFromGoal = Math.Abs(pos.X - goal.X) + Math.Abs(pos.Y - goal.Y);
-                    queue.Enqueue(next, newCost+ distanceFromGoal);
+                    queue.Enqueue(next, newCost + distanceFromGoal);
                 }
             });
         } while (queue.TryDequeue(out pos, out cost));

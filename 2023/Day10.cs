@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Advent.Common;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day10 : Day
@@ -29,7 +29,7 @@ public class Day10 : Day
 
         return resMap.Aggregate(0, (sum, row) =>
         {
-            return row.Aggregate((Parity: 0, Sum: sum), (data, c) => 
+            return row.Aggregate((Parity: 0, Sum: sum), (data, c) =>
             {
                 if (c == '│') data.Parity++;
                 if (c == ' ' && data.Parity % 2 == 1) data.Sum++;
@@ -51,9 +51,10 @@ public class Day10 : Day
 
     static Dictionary<Coordinate, char> CreateMap(List<string> input)
     {
-        return input.SelectMany((row, y) => row.Select((c, x) => KeyValuePair.Create<Coordinate, char>(new (x, y), ReplaceWith(c)))).ToDictionary();
+        return input.SelectMany((row, y) => row.Select((c, x) => KeyValuePair.Create<Coordinate, char>(new(x, y), ReplaceWith(c)))).ToDictionary();
 
-        static char ReplaceWith(char c) => c switch {
+        static char ReplaceWith(char c) => c switch
+        {
             '-' => '─',
             '|' => '│',
             'F' => '┌',
@@ -69,13 +70,13 @@ public class Day10 : Day
     {
         var pos = map.Keys.Single(k => map[k] == 'S');
         var positions = new HashSet<Coordinate>();
-        var direction = Direction.Directions.First(d => InverseConnectionTo(map[pos+d]).Contains(d));
+        var direction = Direction.Directions.First(d => InverseConnectionTo(map[pos + d]).Contains(d));
 
         do
         {
             positions.Add(pos);
             pos += direction;
-            if(map[pos] == 'S')
+            if (map[pos] == 'S')
                 break;
             direction = ConnectionsTo(map[pos]).Single(d => d != -direction);
         } while (!positions.Contains(pos));
@@ -88,7 +89,8 @@ public class Day10 : Day
         return ConnectionsTo(c).Select(coordinate => -coordinate).ToList();
     }
 
-    private static List<Coordinate> ConnectionsTo(char c) => c switch {
+    private static List<Coordinate> ConnectionsTo(char c) => c switch
+    {
         '│' => [Direction.Up, Direction.Down],
         '─' => [Direction.Left, Direction.Right],
         '└' => [Direction.Up, Direction.Right],
@@ -98,7 +100,7 @@ public class Day10 : Day
         'S' => [.. Direction.Directions],
         _ => []
     };
-    
+
     private static Dictionary<Coordinate, char> KeepOnlyConnections(Dictionary<Coordinate, char> map, HashSet<Coordinate> connections)
     {
         return map.Keys.ToDictionary(kvp => kvp, kvp => connections.Contains(kvp) ? map[kvp] : ' ');

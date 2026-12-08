@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day16() : Day(16, 2024)
@@ -41,15 +41,15 @@ public class Day16() : Day(16, 2024)
             }
             Direction.Directions.ForEach(d =>
             {
-                var next = new Step(step.Position+d, d, step.Visited);
-                if(!map.TryGetValue(next.Position, out var value) || value == '#')
+                var next = new Step(step.Position + d, d, step.Visited);
+                if (!map.TryGetValue(next.Position, out var value) || value == '#')
                     return;
 
                 var newCost = cost + (IsTurn(d, step.Direction) ? 1001 : 1);
-                if(newCost <= costForPosition.GetValueOrDefault((next.Position, d), int.MaxValue))
+                if (newCost <= costForPosition.GetValueOrDefault((next.Position, d), int.MaxValue))
                 {
                     costForPosition[(next.Position, d)] = newCost;
-                    queue.Enqueue(next with {Visited = next.Visited.Add((next.Position, d))}, newCost);
+                    queue.Enqueue(next with { Visited = next.Visited.Add((next.Position, d)) }, newCost);
                 }
             });
         } while (queue.TryDequeue(out step, out cost));
@@ -58,9 +58,9 @@ public class Day16() : Day(16, 2024)
 
     private static bool IsTurn(Coordinate dir, Coordinate previous)
     {
-        if(previous == Direction.None)
+        if (previous == Direction.None)
             return false;
-        return dir != previous;    
+        return dir != previous;
     }
 
     private record Step(Coordinate Position, Coordinate Direction, ImmutableHashSet<(Coordinate Pos, Coordinate Dir)> Visited);

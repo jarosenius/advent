@@ -1,9 +1,9 @@
 using System;
-using System.Linq;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Linq;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day04 : Day
@@ -15,7 +15,7 @@ public class Day04 : Day
 
     public override object Part1(List<string> input)
     {
-        return CalculateCards(input).Sum(g => Math.Pow(2, g.TotalWinningNumbers-1));
+        return CalculateCards(input).Sum(g => Math.Pow(2, g.TotalWinningNumbers - 1));
     }
     public override object Part2(List<string> input)
     {
@@ -23,10 +23,10 @@ public class Day04 : Day
         var result = cards.ToDictionary(kvp => kvp.Id, _ => 1);
         foreach (var card in cards)
         {
-            var (Id, Counts) = (cards[card.Id-1], result[card.Id]);
+            var (Id, Counts) = (cards[card.Id - 1], result[card.Id]);
             for (int j = 0; j < card.TotalWinningNumbers; j++)
             {
-                result[card.Id+j+1] += Counts;
+                result[card.Id + j + 1] += Counts;
             }
         }
         return result.Sum(kvp => kvp.Value);

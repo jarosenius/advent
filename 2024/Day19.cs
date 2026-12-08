@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day19() : Day(19, 2024)
@@ -28,10 +28,10 @@ public class Day19() : Day(19, 2024)
 
     private static long GetWaysToOrder(string pattern, string[] towels, ConcurrentDictionary<string, long> cache)
     {
-        return cache.GetOrAdd(pattern, 
-            p => !string.IsNullOrEmpty(p) 
+        return cache.GetOrAdd(pattern,
+            p => !string.IsNullOrEmpty(p)
                 ? towels.Where(p.StartsWith)
-                        .Sum(t => GetWaysToOrder(pattern[t.Length..], towels, cache)) 
+                        .Sum(t => GetWaysToOrder(pattern[t.Length..], towels, cache))
                 : 1);
     }
 }

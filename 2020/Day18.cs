@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace Advent.y2020
+namespace Advent._2020
 {
     [AoC(2020)]
     public class Day18 : Day

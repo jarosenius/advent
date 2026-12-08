@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y2025;
+namespace Advent._2025;
 
 [AoC(2025)]
 public class Day09() : Day(9, 2025)
@@ -21,7 +21,7 @@ public class Day09() : Day(9, 2025)
 
     private static List<Coordinate> GetCoordinates(List<string> input) =>
         [.. input.Select(row => row.SplitByAndParseToInt(",")).Select(parts => new Coordinate(parts[0], parts[1]))];
-    
+
     private static long GetLargestRectangle(List<Coordinate> coordinates)
     {
         long max = 0;
@@ -86,7 +86,7 @@ public class Day09() : Day(9, 2025)
 
 
     private static Dictionary<int, List<(int x1, int x2)>> GetRanges(
-        List<Coordinate> redTiles, 
+        List<Coordinate> redTiles,
         Polygon polygon)
     {
         var cache = new Dictionary<string, bool>();
@@ -100,8 +100,8 @@ public class Day09() : Day(9, 2025)
     }
 
     private static List<(int x1, int x2)> GetYRanges(
-        int y, 
-        List<Coordinate> redTiles, 
+        int y,
+        List<Coordinate> redTiles,
         Polygon polygon,
         Dictionary<string, bool> cache)
     {
@@ -109,11 +109,11 @@ public class Day09() : Day(9, 2025)
         polygon.Horizontal.TryGetValue(y, out var boundary);
         if (boundary != null)
             ranges.AddRange(boundary);
-        
+
         var sorted = GetSortedCrossings(y, polygon, boundary);
         if (sorted.Count == 0)
             return ranges;
-        
+
         sorted.Zip(sorted.Skip(1)).ForEach(pair =>
         {
             var (x1, x2) = pair;
@@ -140,7 +140,7 @@ public class Day09() : Day(9, 2025)
             crossings.Add(b.x1);
             crossings.Add(b.x2);
         });
-        
+
         return [.. crossings.OrderBy(x => x)];
     }
 
@@ -149,9 +149,9 @@ public class Day09() : Day(9, 2025)
         var midX = (x1 + x2) / 2;
         var key = $"{midX},{y}";
 
-        if (cache.TryGetValue(key, out var inside)) 
+        if (cache.TryGetValue(key, out var inside))
             return inside;
-        
+
         return cache[key] = InPolygon(midX, y, redTiles);
     }
 
@@ -163,7 +163,7 @@ public class Day09() : Day(9, 2025)
     {
         if (ranges.Count == 0)
             return ranges;
-            
+
         ranges.Sort();
         var merged = new List<(int x1, int x2)> { ranges[0] };
 
@@ -218,7 +218,7 @@ public class Day09() : Day(9, 2025)
         Dictionary<int, List<(int x1, int x2)>> computedRanges,
         Polygon polygon,
         Dictionary<string, bool> cache,
-        List<int> samples) => 
+        List<int> samples) =>
             !samples
                 .Select(y => GetYRanges(y, redTiles, validRanges, computedRanges, polygon, cache))
                 .Any(ranges => ranges == null || !Covered(minX, maxX, ranges));
@@ -252,7 +252,7 @@ public class Day09() : Day(9, 2025)
         if (validRanges.TryGetValue(y, out var r))
             return r;
 
-        if (ranges.TryGetValue(y, out r)) 
+        if (ranges.TryGetValue(y, out r))
             return r.Count > 0 ? r : null;
         r = GetYRanges(y, redTiles, polygon, cache);
         ranges[y] = r;
@@ -263,7 +263,7 @@ public class Day09() : Day(9, 2025)
     private static bool Covered(int minX, int maxX, List<(int x1, int x2)> ranges) =>
         ranges.Aggregate(minX, (currentX, range) =>
             range.x1 > currentX ? currentX : Math.Max(currentX, range.x2 + 1)) > maxX;
-        
+
 
     private record Polygon(
         Dictionary<int, List<(int x1, int x2)>> Horizontal,
@@ -294,9 +294,9 @@ public class Day09() : Day(9, 2025)
         }
 
         private static void AddVertical(
-            Coordinate current, 
-            Coordinate next, 
-            List<(int x, int y1, int y2)> vertical, 
+            Coordinate current,
+            Coordinate next,
+            List<(int x, int y1, int y2)> vertical,
             SortedSet<int> ys)
         {
             var minY = Math.Min(current.Y, next.Y);
@@ -310,8 +310,8 @@ public class Day09() : Day(9, 2025)
         }
 
         private static void AddHorizontal(
-            Coordinate current, 
-            Coordinate next, 
+            Coordinate current,
+            Coordinate next,
             Dictionary<int, List<(int x1, int x2)>> horizontal)
         {
             var minX = Math.Min(current.X, next.X);

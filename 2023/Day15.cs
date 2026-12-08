@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day15 : Day
@@ -17,23 +17,23 @@ public class Day15 : Day
 
     public override object Part2(List<string> input) => input[0].Split(',')
         .Aggregate(new Dictionary<int, OrderedDictionary>(), (m, str) => PerformInstruction(str, m))
-        .Sum(d => CalculateBoxValue(d.Key+1, d.Value));
+        .Sum(d => CalculateBoxValue(d.Key + 1, d.Value));
 
-    private static long CalculateBoxValue(int box, OrderedDictionary map) => map.Values.Cast<int>().Select((v, i) => box * (i+1) * v).Sum();
+    private static long CalculateBoxValue(int box, OrderedDictionary map) => map.Values.Cast<int>().Select((v, i) => box * (i + 1) * v).Sum();
 
     private static Dictionary<int, OrderedDictionary> PerformInstruction(string str, Dictionary<int, OrderedDictionary> map)
     {
         var (label, operation, lensValue) = str[^1] == '-' ? (str[..^1], str[^1], 0) : (str[..^2], str[^2], str[^1] - '0');
         var key = Hash(label);
-        switch(operation)
+        switch (operation)
         {
             case '=':
-                if(!map.ContainsKey(key))
+                if (!map.ContainsKey(key))
                     map[key] = [];
                 map[key][label] = lensValue;
                 break;
             case '-':
-                if(!map.TryGetValue(key, out var value))
+                if (!map.TryGetValue(key, out var value))
                     break;
                 value.Remove(label);
                 break;

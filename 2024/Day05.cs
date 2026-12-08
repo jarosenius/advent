@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day05() : Day(5, 2024)
@@ -10,26 +10,26 @@ public class Day05() : Day(5, 2024)
     public override object Part1(List<string> input)
     {
         var rules = input.TakeWhile(r => r != string.Empty).Select(r => r.SplitByAndParseToInt("|")).ToList();
-        var updates = input.Skip(rules.Count+1).Select(r => r.SplitByAndParseToInt(",")).ToList();
-        return updates.Aggregate(0, (sum, update) => 
-            InOrder(update, rules) 
-            ? sum + MidValue(update) 
+        var updates = input.Skip(rules.Count + 1).Select(r => r.SplitByAndParseToInt(",")).ToList();
+        return updates.Aggregate(0, (sum, update) =>
+            InOrder(update, rules)
+            ? sum + MidValue(update)
             : sum);
     }
     public override object Part2(List<string> input)
     {
         var rules = input.TakeWhile(r => r != string.Empty).Select(r => r.SplitByAndParseToInt("|")).ToList();
-        var updates = input.Skip(rules.Count+1).Select(r => r.SplitByAndParseToInt(",")).ToList();
-        return updates.Aggregate(0, (sum, update) => 
-            InOrder(update, rules) 
-            ? sum 
+        var updates = input.Skip(rules.Count + 1).Select(r => r.SplitByAndParseToInt(",")).ToList();
+        return updates.Aggregate(0, (sum, update) =>
+            InOrder(update, rules)
+            ? sum
             : sum + MidValue(ReOrder(update, rules)));
     }
 
     private static bool InOrder(int[] update, List<int[]> rules)
     {
         var pos = update
-            .Select((page, i) => new {Page = page, Index = i})
+            .Select((page, i) => new { Page = page, Index = i })
             .ToDictionary(kvp => kvp.Page, kvp => kvp.Index);
         return rules.All(r => !(pos.TryGetValue(r[0], out var a) && pos.TryGetValue(r[1], out var b) && a > b));
     }
@@ -63,7 +63,7 @@ public class Day05() : Day(5, 2024)
 
         return sorted;
     }
-    
+
     private static int MidValue(IEnumerable<int> list) => list.ElementAt(list.Count() / 2);
 }
 

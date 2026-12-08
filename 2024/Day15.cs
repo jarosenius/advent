@@ -4,7 +4,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day15() : Day(15, 2024)

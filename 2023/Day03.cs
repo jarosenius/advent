@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day03 : Day
@@ -17,15 +17,15 @@ public class Day03 : Day
         var sum = 0;
         var number = 0;
         var isPartNumber = false;
-        CalculatePartNumbers(map, 
-        ifIsDigit: (c, x, y, _, _) => 
+        CalculatePartNumbers(map,
+        ifIsDigit: (c, x, y, _, _) =>
         {
             number = number * 10 + (c - '0');
             var neighbors = map.GetNeighbors(x, y, true);
             if (neighbors.Any(n => n != '\0' && !char.IsDigit(n) && n != '.'))
                 isPartNumber = true;
         },
-        reset: () => 
+        reset: () =>
         {
             if (isPartNumber)
                 sum += number;
@@ -44,8 +44,8 @@ public class Day03 : Day
         var neighbors = new HashSet<(int X, int Y)>();
         var number = 0;
 
-        CalculatePartNumbers(map, 
-        ifIsDigit: (c, x, y, width, height) => 
+        CalculatePartNumbers(map,
+        ifIsDigit: (c, x, y, width, height) =>
         {
             number = number * 10 + (c - '0');
             Offsets.ForEach(o =>
@@ -57,8 +57,8 @@ public class Day03 : Day
                 if (map[nY][nX] == '*')
                     neighbors.Add((nX, nY));
             });
-        }, 
-        reset: () => 
+        },
+        reset: () =>
         {
             if (neighbors.Count > 0)
             {

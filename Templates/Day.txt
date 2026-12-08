@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y__YEAR__;
+namespace Advent.___YEAR__;
 
 [AoC(__YEAR__)]
 public class Day__DAYPAD__() : Day(__DAY__, __YEAR__)

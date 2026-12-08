@@ -4,7 +4,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day14() : Day(14, 2024)
@@ -14,10 +14,10 @@ public class Day14() : Day(14, 2024)
         var wh = UsedExampleData ? (11, 7) : (101, 103);
         return CalculateSafetyFactor(wh.Item1, wh.Item2, 100, GetRobots(input));
     }
-    
+
     public override object Part2(List<string> input)
     {
-        if(UsedExampleData)
+        if (UsedExampleData)
         {
             Console.WriteLine("Cannot use example data for this part");
             return -1;
@@ -34,7 +34,7 @@ public class Day14() : Day(14, 2024)
             * Based on discussions in the AoC megathread
             * If we have a low safety factor or if all robots are in unique positions then we have the tree.
             */
-            if((double)now/current < 0.25 || copy.DistinctBy(kvp => kvp.Item1).Count() == copy.Count) 
+            if ((double)now / current < 0.25 || copy.DistinctBy(kvp => kvp.Item1).Count() == copy.Count)
                 return i;
         }
         return -1;

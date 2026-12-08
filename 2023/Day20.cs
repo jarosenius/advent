@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day20 : Day
@@ -22,15 +22,15 @@ public class Day20 : Day
         for (int i = 0; i < 1000; i++)
             ButtonPress(modules);
 
-        return modules.Values.Aggregate((Low: 0L, High: 0L), (data, next) => (data.Low+=next.LowPulsesSent, data.High+next.HighPulsesSent), data => data.Low * data.High);
+        return modules.Values.Aggregate((Low: 0L, High: 0L), (data, next) => (data.Low += next.LowPulsesSent, data.High + next.HighPulsesSent), data => data.Low * data.High);
     }
 
     public override object Part2(List<string> input)
     {
         var modules = SetupModules(input);
-        if(!modules.TryGetValue(ResetModuleName, out var rx) || rx.InputModules.Count != 1)
+        if (!modules.TryGetValue(ResetModuleName, out var rx) || rx.InputModules.Count != 1)
             return 0;
-        
+
         var affectingModules = rx.InputModules[0].InputModules;
         var loopsUntilHigh = affectingModules.ToDictionary(m => m.Name, _ => 0);
         var count = 1;
@@ -63,9 +63,9 @@ public class Day20 : Day
         {
             var connectedModules = d[1].Split(',', ' ', StringSplitOptions.TrimEntries);
             var name = d[0][0] is '%' or '&' ? d[0][1..] : d[0];
-            connectedModules.ForEach(m => 
+            connectedModules.ForEach(m =>
             {
-                if(!modules.ContainsKey(m))
+                if (!modules.ContainsKey(m))
                     modules[m] = new OutputModule(m);
                 modules[name].AddOutputModule(modules[m]);
                 modules[m].AddInputModule(modules[name]);
@@ -78,9 +78,9 @@ public class Day20 : Day
         return modules;
     }
 
-    private class ButtonModule(string name) : Module(name) {}
-    private class BroadcastModule(string name) : Module(name) {}
-    private class OutputModule(string name) : Module(name) 
+    private class ButtonModule(string name) : Module(name) { }
+    private class BroadcastModule(string name) : Module(name) { }
+    private class OutputModule(string name) : Module(name)
     {
         protected override bool ShouldHandleSignal(bool highSignal) => false;
     }
@@ -107,8 +107,8 @@ public class Day20 : Day
     }
     private abstract class Module(string name)
     {
-        public long LowPulsesSent { get { return lowPulsesSent; }} 
-        public long HighPulsesSent { get { return highPulsesSent; }}
+        public long LowPulsesSent { get { return lowPulsesSent; } }
+        public long HighPulsesSent { get { return highPulsesSent; } }
         public string Name { get; } = name;
         protected bool state;
         private int lowPulsesSent = 0;
@@ -121,12 +121,12 @@ public class Day20 : Day
         public List<Module> ProcessSignal()
         {
             List<Module> queued = [];
-            if(queue.TryDequeue(out var outputSignal) && ShouldHandleSignal(outputSignal))
+            if (queue.TryDequeue(out var outputSignal) && ShouldHandleSignal(outputSignal))
             {
                 var signal = TransformSignal(outputSignal);
                 foreach (var module in outputModules)
                 {
-                    if(signal)
+                    if (signal)
                         highPulsesSent++;
                     else
                         lowPulsesSent++;
@@ -143,11 +143,11 @@ public class Day20 : Day
         protected virtual bool TransformSignal(bool signal) => signal;
         public static Module Create(string input)
         {
-            if(input == BroadcastModuleName)
+            if (input == BroadcastModuleName)
                 return new BroadcastModule(BroadcastModuleName);
-            if(input == ButtonModuleName)
+            if (input == ButtonModuleName)
                 return new BroadcastModule(ButtonModuleName);
-        
+
             return input[0] switch
             {
                 '%' => new FlipFlopModule(input[1..]),

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day06 : Day
@@ -35,13 +35,13 @@ public class Day06 : Day
         // => distanceTraveled = (raceTime * buttonPressTime) - buttonPressTime²
         // => buttonPressTime² - (raceTime * buttonPressTime) + distanceTraveled = 0
         // ax² + bx + c = 0 => x = (-b ± sqrt(b² - 4ac)) / 2a
-        
+
         var sqrt = Math.Sqrt(Math.Pow(info.Time, 2) - 4 * info.Distance);
         var x1 = (info.Time + sqrt) / 2;
         var x2 = (info.Time - sqrt) / 2;
         return (int)(Math.Ceiling(x1) - Math.Floor(x2) - 1);
     }
-        
+
     private static IEnumerable<Info> GetInfo(List<string> input)
     {
         var time = Regex.Matches(input[0], @"\d+").Select(m => int.Parse(m.Value));

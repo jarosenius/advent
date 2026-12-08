@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day17 : Day
@@ -31,7 +31,7 @@ public class Day17 : Day
                 return loss;
             foreach (var district in GetNeighboringDistricts(crucible, maxStraightMoves, allowedToTurn))
             {
-                if(map.TryGetValue(district.Position, out int value) && !visited.Contains(district))
+                if (map.TryGetValue(district.Position, out int value) && !visited.Contains(district))
                 {
                     queue.Enqueue(district, loss + value);
                     visited.Add(district);
@@ -44,23 +44,25 @@ public class Day17 : Day
     private static List<Crucible> GetNeighboringDistricts(Crucible crucible, int maxStraightMoves, Func<Crucible, bool> allowedToTurn)
     {
         var districts = new List<Crucible>();
-        if(crucible.MovesInStraightLine < maxStraightMoves)
-            districts.Add(crucible 
-                with {
-                    Position = crucible.Position + crucible.Direction, 
-                    MovesInStraightLine = crucible.MovesInStraightLine + 1 
-                });
+        if (crucible.MovesInStraightLine < maxStraightMoves)
+            districts.Add(crucible
+                with
+            {
+                Position = crucible.Position + crucible.Direction,
+                MovesInStraightLine = crucible.MovesInStraightLine + 1
+            });
 
-        if(allowedToTurn(crucible))
+        if (allowedToTurn(crucible))
         {
             GetNewDirections(crucible.Direction).ForEach(d =>
             {
-                districts.Add(crucible 
-                    with {
-                        Position = crucible.Position + d, 
-                        Direction = d,
-                        MovesInStraightLine = 1 
-                    });
+                districts.Add(crucible
+                    with
+                {
+                    Position = crucible.Position + d,
+                    Direction = d,
+                    MovesInStraightLine = 1
+                });
             });
         }
 
@@ -69,7 +71,7 @@ public class Day17 : Day
 
     private static IReadOnlyList<Coordinate> GetNewDirections(Coordinate direction)
     {
-        if(Direction.RightLeft.Contains(direction))
+        if (Direction.RightLeft.Contains(direction))
             return Direction.UpDown;
         return Direction.RightLeft;
     }

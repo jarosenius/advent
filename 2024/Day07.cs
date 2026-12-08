@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Advent.y2024;
+namespace Advent._2024;
 
 [AoC(2024)]
 public class Day07() : Day(7, 2024)
@@ -28,7 +28,7 @@ public class Day07() : Day(7, 2024)
         if (Solvable(target, numbers, index + 1, currentValue * numbers[index], concat))
             return true;
 
-        if(concat && Solvable(target, numbers, index + 1, long.Parse($"{currentValue}{numbers[index]}"), concat))
+        if (concat && Solvable(target, numbers, index + 1, long.Parse($"{currentValue}{numbers[index]}"), concat))
             return true;
 
         return false;

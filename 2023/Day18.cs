@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Advent.Common;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day18 : Day
@@ -43,15 +43,15 @@ public class Day18 : Day
 
         static Coordinate ApplyInstruction(Coordinate current, DigInstruction instr)
         {
-            if(instr.Dir == Direction.Right)
-                return new(current.X+instr.Steps, current.Y);
-            if(instr.Dir == Direction.Down)
-                return new(current.X, current.Y+instr.Steps);
-            if(instr.Dir == Direction.Left)
-                return new(current.X-instr.Steps, current.Y);
-            if(instr.Dir == Direction.Up)
-                return new(current.X, current.Y-instr.Steps);  
-            throw new ArgumentException("Not a valid instruction"); 
+            if (instr.Dir == Direction.Right)
+                return new(current.X + instr.Steps, current.Y);
+            if (instr.Dir == Direction.Down)
+                return new(current.X, current.Y + instr.Steps);
+            if (instr.Dir == Direction.Left)
+                return new(current.X - instr.Steps, current.Y);
+            if (instr.Dir == Direction.Up)
+                return new(current.X, current.Y - instr.Steps);
+            throw new ArgumentException("Not a valid instruction");
         }
     }
 
@@ -61,7 +61,8 @@ public class Day18 : Day
         {
             var parts = input.Split(" ");
             var d = part2 ? parts[2][7] : parts[0][0];
-            var direction = d switch {
+            var direction = d switch
+            {
                 'R' or '0' => Direction.Right,
                 'U' or '1' => Direction.Up,
                 'L' or '2' => Direction.Left,

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day07 : Day
@@ -32,7 +32,7 @@ public class Day07 : Day
             .ThenByDescending(h => h.CardStrengthAt(3))
             .ThenByDescending(h => h.CardStrengthAt(4))
             .ToList();
-            return  hands.Select((h, i) => h.Score(hands.Count - i)).Sum();
+        return hands.Select((h, i) => h.Score(hands.Count - i)).Sum();
     }
 
     private sealed class Hand(char[] cards, int bid, bool part1)
@@ -57,7 +57,7 @@ public class Day07 : Day
         {
             '2' or '3' or '4' or '5' or '6' or '7' or '8' or '9' => c - '0',
             'T' => 10,
-            'J' => part1? 11 : 1,
+            'J' => part1 ? 11 : 1,
             'Q' => 12,
             'K' => 13,
             'A' => 14,
@@ -67,31 +67,31 @@ public class Day07 : Day
         public static int GetTypeStrength(char[] cards, bool part1)
         {
             var jokers = cards.Count(c => c == 'J');
-            var groups = 
+            var groups =
                 cards.GroupBy(c => c).OrderByDescending(g => part1 ? g.Count() : g.Key == 'J' ? g.Count() : g.Count() + jokers).ThenByDescending(g => GetCardStrength(g.Key, part1));
 
-            if(groups.Count() == 1)
+            if (groups.Count() == 1)
                 return GetTypeStrength(cards.Length, 0);
 
             var twoBestGroups = groups.Take(2).Select(g => g.ToList()).ToList();
-            if(!part1 && jokers > 0)
+            if (!part1 && jokers > 0)
             {
-                var jokersInBest = twoBestGroups[0].Count(c => c == 'J');            
+                var jokersInBest = twoBestGroups[0].Count(c => c == 'J');
                 var jokersInSecondBest = twoBestGroups[1].Count(c => c == 'J');
-                
-                if(jokersInSecondBest > 0)
+
+                if (jokersInSecondBest > 0)
                 {
                     var (first, second) = GetGroupCounts(twoBestGroups[0], twoBestGroups[1], jokersInSecondBest);
                     return GetTypeStrength(first, second);
                 }
-                else if(jokersInBest > 0)
+                else if (jokersInBest > 0)
                 {
                     var (first, second) = GetGroupCounts(twoBestGroups[1], twoBestGroups[0], jokersInBest);
                     return GetTypeStrength(first, second);
                 }
                 else
                 {
-                    var first = twoBestGroups[0].Count+jokers;
+                    var first = twoBestGroups[0].Count + jokers;
                     var second = twoBestGroups[1].Count;
                     return GetTypeStrength(first, second);
                 }
@@ -116,6 +116,6 @@ public class Day07 : Day
             2 => c2 + c1,
             _ => 1,
         };
-        
+
     }
 }

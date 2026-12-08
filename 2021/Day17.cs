@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace Advent.y2021
+namespace Advent._2021
 {
     [AoC(2021)]
     public class Day17 : Day

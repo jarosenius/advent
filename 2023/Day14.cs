@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day14 : Day
@@ -22,11 +22,11 @@ public class Day14 : Day
         {
             board = PerformCycle(board, rotations);
             var key = string.Join("", board.SelectMany(row => row.Select(c => c)));
-            if(cache.TryGetValue(key, out var foundAt))
+            if (cache.TryGetValue(key, out var foundAt))
             {
                 var remaining = cycles - i - 1;
                 remaining %= cache.Count - foundAt;
-                while(remaining-- > 0)
+                while (remaining-- > 0)
                 {
                     board = PerformCycle(board, rotations);
                 }
@@ -40,18 +40,18 @@ public class Day14 : Day
 
     private static char[][] PerformCycle(char[][] input, int cycleLength)
     {
-        if(cycleLength == 1)
+        if (cycleLength == 1)
             return Tilt(input);
 
-        return Enumerable.Range(0, cycleLength-1).Aggregate(Rotate(Tilt(input)), (tilted, _) => Rotate(Tilt(tilted)));
+        return Enumerable.Range(0, cycleLength - 1).Aggregate(Rotate(Tilt(input)), (tilted, _) => Rotate(Tilt(tilted)));
     }
 
     private static char[][] Rotate(char[][] input)
     {
         var rotated = Utils.CreateMapWithSize<char>(input.Length, input[0].Length);
-        for (var x = input[0].Length-1; x >= 0; x--)
-        for (var y = 0; y < input.Length; y++)
-            rotated[x][y] = input[input.Length - y - 1][x];
+        for (var x = input[0].Length - 1; x >= 0; x--)
+            for (var y = 0; y < input.Length; y++)
+                rotated[x][y] = input[input.Length - y - 1][x];
 
         return rotated;
     }
@@ -65,9 +65,9 @@ public class Day14 : Day
             {
                 var block = input[y][x] == '#';
                 tilted[y][x] = block ? '#' : '.';
-                
-                if(block)
-                    current = y+1;
+
+                if (block)
+                    current = y + 1;
                 else if (input[y][x] == 'O')
                     tilted[current++][x] = 'O';
             }

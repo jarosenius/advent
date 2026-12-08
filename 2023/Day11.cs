@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 
-namespace Advent.y2023;
+namespace Advent._2023;
 
 [AoC(2023)]
 public class Day11 : Day
@@ -22,13 +22,13 @@ public class Day11 : Day
         var galaxies = GetCoordinatesForGalaxies(input);
         var emptyRows = GetEmptyRows(input);
         var emptyColumns = GetEmptyColumns(input);
-        var pairs = galaxies.SelectMany((first, i) => galaxies.Skip(i+1).Select(second => (First: first, Second: second)));
+        var pairs = galaxies.SelectMany((first, i) => galaxies.Skip(i + 1).Select(second => (First: first, Second: second)));
         return pairs.Select(p => DistanceBetweenPoints(p.First, p.Second, expansion, emptyRows, emptyColumns)).Sum();
     }
 
-    private static List<Point> GetCoordinatesForGalaxies(List<string> input) => 
+    private static List<Point> GetCoordinatesForGalaxies(List<string> input) =>
         Enumerable.Range(0, input.Count)
-        .SelectMany(y => 
+        .SelectMany(y =>
             Enumerable.Range(0, input[0].Length)
             .Where(x => input[y][x] == '#')
             .Select(x => new Point(x, y)))
@@ -42,10 +42,10 @@ public class Day11 : Day
         long Expansion(int diff, int a, int b, bool row)
         {
             var emptySpace = Enumerable.Range(Math.Min(a, b), diff).Count(i => row ? emptyRows.Contains(i) : emptyColumns.Contains(i));
-            return (expansion-1)*emptySpace;
+            return (expansion - 1) * emptySpace;
         }
     }
-        
+
     private static List<int> GetEmptyRows(List<string> input) => Enumerable.Range(0, input.Count).Where(y => input[y].All(c => c == '.')).ToList();
     private static List<int> GetEmptyColumns(List<string> input) => Enumerable.Range(0, input[0].Length).Where(x => input.All(row => row[x] == '.')).ToList();
 }

@@ -5,7 +5,7 @@ using System.Linq;
 using System.Numerics;
 using Advent.Common;
 
-namespace Advent.y2026;
+namespace Advent._2026;
 
 [AoC(2026)]
 public class Day07() : Day(7, 2026)
